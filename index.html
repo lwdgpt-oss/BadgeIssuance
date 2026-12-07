@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f8f8" />
+    <title>Параметры курса — Badge issuance</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-label="Параметры курса">
+      <section class="workspace">
+        <header class="header">
+          <div class="header-row company-row">
+            <div class="company-name">Компания Тензор, ООО</div>
+            <button class="save-button" aria-label="Сохранить" title="Сохранить">
+              <span class="checkmark" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="breadcrumb-row">
+            <span>Выберите раздел каталога</span>
+          </div>
+          <div class="course-row">
+            <h1>English Beginner</h1>
+            <button class="edit-button" aria-label="Изменить название курса" title="Изменить">
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="body-layout">
+          <div class="settings-scroll">
+            <div class="settings-content">
+              <section class="card participants-card">
+                <div class="section-heading inline-heading">
+                  <h2>Участники</h2>
+                  <div class="segmented" aria-label="Кто может записаться">
+                    <span class="selected">Все желающие</span>
+                    <span>Приглашенные</span>
+                    <span>Сотрудники</span>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <span class="setting-label">Поля регистрации</span>
+                  <a href="#">Имя, e-mail</a>
+                </div>
+                <div class="setting-row">
+                  <span class="setting-label">Автосбор данных</span>
+                  <a href="#">Не требуется</a>
+                  <span class="info-icon" aria-label="Информация">i</span>
+                </div>
+                <div class="setting-row">
+                  <span class="setting-label">Уведомлять о записи</span>
+                  <a href="#">Преподавателя группы</a>
+                </div>
+              </section>
+
+              <section class="card compact-card">
+                <div class="setting-row">
+                  <strong class="setting-label">Участие</strong>
+                  <div class="segmented small"><span class="selected">Бесплатное</span><span>Платное</span></div>
+                </div>
+              </section>
+
+              <section class="card publication-card">
+                <div class="setting-row">
+                  <strong class="setting-label">Публикация</strong>
+                  <a href="#">на Saby</a>
+                </div>
+                <div class="setting-row">
+                  <span class="setting-label">Ссылка</span>
+                  <div class="url-field">https://sabyget.ru/course-landing?courseId=<span>короткая ссылка</span></div>
+                </div>
+              </section>
+
+              <section class="card materials-card">
+                <h2>Материалы</h2>
+                <div class="setting-row"><span class="setting-label">доступны ученикам</span><a href="#">с момента оплаты и на 30 дней</a><span class="info-icon">i</span></div>
+                <div class="setting-row"><span class="setting-label">открываются</span><a href="#">последовательно или материалом после отправки на проверку</a></div>
+                <div class="setting-row"><span class="setting-label">отображаются</span><a href="#">в режиме списка</a></div>
+                <div class="setting-row"><span class="setting-label">недоступные</span><a href="#">отображать серым</a></div>
+                <div class="divider"></div>
+                <div class="setting-row"><span class="setting-label">реакции</span><a href="#">разрешены</a></div>
+                <div class="setting-row"><span class="setting-label">комментарии</span><a href="#">разрешены</a></div>
+                <label class="check-row"><input type="checkbox" /><span>Напоминание об обучении, если ученик не был на курсе</span></label>
+                <span class="info-icon reminder-info">i</span>
+              </section>
+
+              <section class="card sections-card">
+                <h2>Разделы</h2>
+                <div class="check-list">
+                  <label class="check-row"><input type="checkbox" checked /><span>Содержание</span></label>
+                  <label class="check-row"><input type="checkbox" checked /><span>Задания</span></label>
+                  <label class="check-row"><input type="checkbox" checked /><span>Групповой чат доступен <a href="#">всегда</a></span></label>
+                  <label class="check-row"><input type="checkbox" checked /><span>Чат с преподавателем доступен <a href="#">всегда</a></span></label>
+                </div>
+              </section>
+
+              <section class="card contact-card">
+                <h2>Контакт для связи</h2>
+                <div class="input-line">8 (920) 651-05-74</div>
+              </section>
+
+              <section class="card timesheet-card">
+                <div class="setting-row"><strong class="setting-label">Учитывать время в табеле</strong><a href="#">никому</a></div>
+                <p class="hint">Определите, для кого засчитать участие как рабочее время</p>
+              </section>
+
+              <section class="card outcomes-card">
+                <h2>Итоги</h2>
+                <div class="setting-row"><span>окончание курса</span><a href="#">ссылка</a></div>
+                <div class="skills-row">
+                  <strong>Навыки</strong>
+                  <button class="add-button" aria-label="Добавить навык">+</button>
+                  <span class="hint">Если ученики успешно пройдут курс, вы присвоите им навык</span>
+                </div>
+              </section>
+
+              <section class="card organizer-card">
+                <h2>Информация для организатора</h2>
+                <p class="hint">Добавьте документы, инструкции или файлы, которые нужны только организаторам. Участники курса их не увидят — материалы доступны только внутри системы.</p>
+                <button class="text-button"><span class="paperclip" aria-hidden="true">⌁</span>Добавить</button>
+              </section>
+
+              <section class="card accounting-card">
+                <h2>Параметр учета</h2>
+                <div class="setting-row"><span>Направление деятельности</span><a href="#">Выберите из справочника</a></div>
+                <p class="hint">Направления деятельности — категории обучения, например: продажи, управление, техническая подготовка, онбординг или повышение квалификации. Учет по направлениям помогает анализировать эффективность обучения, отслеживать результаты и понимать, какие программы наиболее результативны для компании.</p>
+                <div class="setting-row"><span>Сформировать реализацию</span><a href="#">не выбрано</a></div>
+                <p class="hint">Укажите момент создания документа реализации</p>
+              </section>
+            </div>
+          </div>
+
+          <aside class="course-wizard" aria-label="Разделы параметров курса">
+            <span>Описание</span>
+            <span class="active">Параметры</span>
+            <span>Оформление</span>
+            <span>Пригласительный</span>
+          </aside>
+        </div>
+      </section>
+
+      <aside class="system-menu" aria-label="Системное меню"></aside>
+    </main>
+  </body>
+</html>
