@@ -125,6 +125,7 @@
 .outcomes .skill-duration-area{grid-column:3;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}.outcomes .skill-duration-area .skill-info{flex:0 0 24px}.outcomes .skill-row-remove{grid-column:4;justify-self:center;visibility:hidden}.outcomes .skill-item:hover .skill-row-remove,.outcomes .skill-item:focus-within .skill-row-remove{visibility:visible}
 .outcomes.is-manual .skill-score{display:none}
 .outcomes .badge-condition-button:hover,.outcomes .badge-condition-button:active{color:var(--label);text-decoration:none;background:transparent}
+.outcomes .badge-condition-text{color:var(--label);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}.outcomes .badge-condition-text.score-prefix{flex:none}
 /* UI-kit radio menu, marker on the right. */
 .reward-menu.ui-menu.completion-menu{width:max-content;--ui-menu-width:max-content;min-width:0}
 .completion-menu .ui-menu__choice{display:flex;align-items:center;gap:12px}
@@ -213,13 +214,12 @@ function renderBadgeRules(){
  if(!badgeRules.length){badgeRuleRoot.innerHTML='';badgeRuleRoot.hidden=true;return}
  badgeRuleRoot.hidden=false;
  badgeRuleRoot.innerHTML=`<div class="reward-title">${h('Бейджи')}<button type="button" class="small-add reward-plus" id="triggerAdd" aria-label="Добавить условие выдачи бейджа" aria-controls="rewardMenu" aria-haspopup="menu" aria-expanded="false">${plusSvg}</button></div><div class="badge-rule-list">${badgeRules.map((rule,i)=>{
- const b=badgeExamples[rule.badge],label=triggers.find(t=>t.id===rule.id).label;
- const conditionButton=(text,extra='')=>`<button type="button" class="badge-condition-button ${extra}" id="badgeCondition-${i}" data-condition-index="${i}" aria-label="Изменить условие: ${safeText(label)}" aria-haspopup="menu" aria-expanded="false">${text}</button>`;
- return `<div class="badge-rule badge-config-row"><button type="button" class="badge-config-main skill-name" data-badge-index="${i}" aria-label="Изменить бейдж ${safeText(b.name)}" title="${safeText(b.name)}"><img src="${b.icon}" alt=""><span>${safeText(b.name)}</span></button><div class="badge-config-condition">${rule.id==='score'?`${conditionButton('от','score-prefix')}<input class="skill-points" data-badge-points="${i}" type="text" inputmode="numeric" maxlength="2" aria-label="Минимум баллов для бейджа ${safeText(b.name)}" value="${safeText(rule.value)}"><span>баллов из 40</span>`:conditionButton(safeText(label))}</div><button type="button" class="badge-dialog-remove badge-row-remove" data-remove-index="${i}" aria-label="Удалить бейдж" title="Удалить">${rowDeleteSvg}</button></div>`
+ const b=badgeExamples[rule.badge],label=triggers.find(t=>t.id===rule.id).label.toLocaleLowerCase('ru');
+ const conditionText=(text,extra='')=>`<span class="badge-condition-text ${extra}">${text}</span>`;
+ return `<div class="badge-rule badge-config-row"><button type="button" class="badge-config-main skill-name" data-badge-index="${i}" aria-label="Изменить бейдж ${safeText(b.name)}" title="${safeText(b.name)}"><img src="${b.icon}" alt=""><span>${safeText(b.name)}</span></button><div class="badge-config-condition">${rule.id==='score'?`${conditionText('от','score-prefix')}<input class="skill-points" data-badge-points="${i}" type="text" inputmode="numeric" maxlength="2" aria-label="Минимум баллов для бейджа ${safeText(b.name)}" value="${safeText(rule.value)}"><span>баллов из 40</span>`:conditionText(safeText(label))}</div><button type="button" class="badge-dialog-remove badge-row-remove" data-remove-index="${i}" aria-label="Удалить бейдж" title="Удалить">${rowDeleteSvg}</button></div>`
  }).join('')}</div>`;
  document.getElementById('triggerAdd').addEventListener('click',()=>showRewardMenu('add'));
  badgeRuleRoot.querySelectorAll('[data-badge-index]').forEach(el=>el.addEventListener('click',()=>{editingBadge=Number(el.dataset.badgeIndex);pendingBadgeRule=null;openBadgeCatalog(null)}));
- badgeRuleRoot.querySelectorAll('[data-condition-index]').forEach(el=>el.addEventListener('click',()=>showRewardMenu('condition',Number(el.dataset.conditionIndex))));
  badgeRuleRoot.querySelectorAll('[data-badge-points]').forEach(input=>{const rule=badgeRules[Number(input.dataset.badgePoints)];input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'');if(input.value!==''&&Number(input.value)>40)input.value='40';rule.value=input.value});input.addEventListener('blur',()=>{if(input.value===''||Number(input.value)<1)input.value=String(triggerDetails.score.default);rule.value=input.value})});
  badgeRuleRoot.querySelectorAll('[data-remove-index]').forEach(el=>el.addEventListener('click',()=>{badgeRules.splice(Number(el.dataset.removeIndex),1);renderOutcomes();document.getElementById('triggerAdd')?.focus({preventScroll:true})}));
 }
