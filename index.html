@@ -178,16 +178,14 @@ function showRewardMenu(kind='add',rowIndex=null){
  menu.style.maxWidth=Math.max(0,rightLimit-leftLimit)+'px';list.style.maxHeight=Math.max(0,bottomLimit-topLimit-verticalPadding)+'px';
  const items=[...menu.querySelectorAll('[data-type]')];const selected=isCompletion?completionMode:isAdd?null:badgeRules[conditionRow]?.id;
  const active=items.find(el=>el.dataset.type===String(selected))||items[0];
- let x=bounds.left,y=bounds.top-menu.offsetHeight;
- if(!isAdd&&active){
-   // Align the selected (or first) menu row over the invoking control.
-   list.scrollTop=0;
-   if(active.offsetHeight&&list.scrollHeight>list.clientHeight){
-     const itemOffset=active.getBoundingClientRect().top-list.getBoundingClientRect().top;
-     list.scrollTop=Math.max(0,itemOffset-(list.clientHeight-active.offsetHeight)/2);
-   }
-   const menuRect=menu.getBoundingClientRect(),itemRect=active.getBoundingClientRect();
-   const inset=itemRect.left-menuRect.left+parseFloat(getComputedStyle(active).paddingLeft);
+ // Overlay the first menu label on the invoking element, then fit within the workspace.
+ list.scrollTop=0;
+ const first=items[0];
+ let x=bounds.left,y=bounds.top;
+ if(first){
+   const menuRect=menu.getBoundingClientRect(),itemRect=first.getBoundingClientRect();
+   const itemStyle=getComputedStyle(first);
+   const inset=itemRect.left-menuRect.left+(parseFloat(itemStyle.paddingLeft)||0)+(parseFloat(itemStyle.borderLeftWidth)||0);
    x=bounds.left-inset;
    y=bounds.top+bounds.height/2-(itemRect.top-menuRect.top+itemRect.height/2);
  }
