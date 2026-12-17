@@ -123,7 +123,7 @@
 .outcomes .skill-name>.skill-panel-icon img{width:20px;height:20px}
 .outcomes .skill-duration{grid-column:3;color:#8991a9}
 .outcomes .skill-duration-area{grid-column:3;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}.outcomes .skill-duration-area .skill-info{flex:0 0 24px}.outcomes .skill-row-remove{grid-column:4;justify-self:center;visibility:hidden}.outcomes .skill-item:hover .skill-row-remove,.outcomes .skill-item:focus-within .skill-row-remove{visibility:visible}
-.outcomes.is-manual .skill-score{display:none}
+.outcomes.is-manual .skill-score,.outcomes.is-manual .badge-score{display:none}
 .outcomes .badge-condition-button:hover,.outcomes .badge-condition-button:active{color:var(--label);text-decoration:none;background:transparent}
 .outcomes .badge-condition-text{color:var(--label);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}.outcomes .badge-condition-text.score-prefix{flex:none}
 /* UI-kit radio menu, marker on the right. */
@@ -440,7 +440,7 @@ function renderBadgeRules(){
  badgeRuleRoot.innerHTML=`<div class="reward-title">${h('Бейджи')}<button type="button" class="small-add reward-plus" id="triggerAdd" aria-label="Добавить бейдж" aria-haspopup="dialog" aria-expanded="false">${plusSvg}</button></div><div class="badge-rule-list">${badgeRules.map((rule,i)=>{
  const b=badgeExamples[rule.badge],label=triggers.find(t=>t.id===rule.id).label.toLocaleLowerCase('ru');
  const conditionText=(text,extra='')=>`<span class="badge-condition-text ${extra}">${text}</span>`;
- return `<div class="badge-rule badge-config-row"><button type="button" class="badge-config-main skill-name" data-badge-index="${i}" aria-label="Изменить бейдж ${safeText(b.name)}" title="${safeText(b.name)}"><img src="${b.icon}" alt=""><span>${safeText(b.name)}</span></button><div class="badge-config-condition">${rule.id==='score'?`${conditionText('от','score-prefix')}<input class="skill-points" data-badge-points="${i}" type="text" inputmode="numeric" maxlength="2" aria-label="Минимум баллов для бейджа ${safeText(b.name)}" value="${safeText(rule.value)}"><span>баллов из 40</span>`:conditionText(safeText(label))}</div><button type="button" class="badge-dialog-remove badge-row-remove" data-remove-index="${i}" aria-label="Удалить бейдж" title="Удалить">${rowDeleteSvg}</button></div>`
+ return `<div class="badge-rule badge-config-row"><button type="button" class="badge-config-main skill-name" data-badge-index="${i}" aria-label="Изменить бейдж ${safeText(b.name)}" title="${safeText(b.name)}"><img src="${b.icon}" alt=""><span>${safeText(b.name)}</span></button><div class="badge-config-condition${rule.id==='score'?' badge-score':''}">${rule.id==='score'?`${conditionText('от','score-prefix')}<input class="skill-points" data-badge-points="${i}" type="text" inputmode="numeric" maxlength="2" aria-label="Минимум баллов для бейджа ${safeText(b.name)}" value="${safeText(rule.value)}"><span>баллов из 40</span>`:conditionText(safeText(label))}</div><button type="button" class="badge-dialog-remove badge-row-remove" data-remove-index="${i}" aria-label="Удалить бейдж" title="Удалить">${rowDeleteSvg}</button></div>`
  }).join('')}</div>`;
  document.getElementById('triggerAdd').addEventListener('click',()=>startBadgeSelection('score'));
  badgeRuleRoot.querySelectorAll('[data-badge-index]').forEach(el=>el.addEventListener('click',()=>{editingBadge=Number(el.dataset.badgeIndex);pendingBadgeRule=null;openBadgeCatalog(null)}));
